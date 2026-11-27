@@ -1,14 +1,13 @@
 """Export the workspace's Portable fonts and compile them with the release builder."""
 import argparse
 import json
-import os
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
 from fontTools.ttLib import TTFont
 
-from tools.compare_baselines.compare_baselines import PROFILES, run_lock
+from tools.compare_baselines.compare_baselines import PROFILES, native_tool_path, run_lock
 
 from ..build_portable import add_build_options, compile_family, validate_build_options
 from ..font_checks import file_hash
@@ -21,13 +20,7 @@ TABLES = ('GSUB', 'GPOS', 'GDEF', 'CFF2', 'glyf', 'gvar', 'loca', 'hmtx', 'HVAR'
 
 def native_exporter(profiles):
     build_dir = WORKSPACE / profiles['buildDir']
-    name = 'digitalkhatt_generate_opentype' + ('.exe' if os.name == 'nt' else '')
-    for subdir in ('visualmetafont/lib/digitalkhatt', 'lib/digitalkhatt'):
-        for config in (profiles['configuration'], ''):
-            candidate = build_dir / subdir / config / name
-            if candidate.is_file():
-                return candidate
-    raise FileNotFoundError(f'Build {name} under {build_dir} or specify --exporter')
+    return native_tool_path(build_dir, profiles['configuration'], 'digitalkhatt_generate_opentype')
 
 
 def export_regular(exporter, key, common, work):
