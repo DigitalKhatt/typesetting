@@ -19,7 +19,7 @@ def compile_corpus_trace(target):
 
 
 def compile_probes(folder, profiles):
-    native = WORKSPACE / 'visualmetafont/lib/digitalkhatt'
+    native = WORKSPACE / 'libdigitalkhatt/engine'
     build = WORKSPACE / profiles['buildDir'] / 'visualmetafont/lib/digitalkhatt'
     libs = next((d for d in (build / profiles['configuration'], build)
                  if all((d / f'libdigitalkhatt_{name}.a').is_file() for name in ('geometry', 'layout'))), None)
@@ -32,7 +32,7 @@ def compile_probes(folder, profiles):
 
 
 def compile_release_trace(work, profiles):
-    harfbuzz = WORKSPACE / 'visualmetafont/lib/harfbuzz'
+    harfbuzz = WORKSPACE / 'libdigitalkhatt/lib/harfbuzz'
     base = WORKSPACE / profiles['buildDir'] / 'visualmetafont/lib/harfbuzz'
     library = next((p for p in (base/profiles['configuration']/'libharfbuzz.a', base/'libharfbuzz.a')
                     if p.is_file()), None)

@@ -363,7 +363,7 @@ def write_report(out, results, checked_unlinked):
                   'A parameterized rule can apply to the base glyph and earlier variants of that base. During export, a previously unseen parameter combination receives its own glyph ID. '
                   'The tables credit that allocation to the first lookup that requests it. Several lookups can subsequently select or request the same design. '
                   'The four largest generators in each family appear below. The optional column counts additional outputs seen in single-feature tests. '
-                  f'[Native parameter generation]({source_root}/visualmetafont/lib/digitalkhatt/src/otlayout/Layout/Subtable.cpp#L230) '
+                  f'[Native parameter generation]({source_root}/libdigitalkhatt/engine/src/otlayout/Layout/Subtable.cpp#L230) '
                   f'and [Old Madina parameter generation]({source_root}/oldmadinafont/oldmadina.cpp#L154).', '',
                   '| Family | First creating lookup | Reachable from GSUB feature | Created | In page output | Absent | Additional optional outputs |',
                   '| --- | --- | --- | ---: | ---: | ---: | ---: |'])
