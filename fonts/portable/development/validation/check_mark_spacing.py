@@ -76,7 +76,7 @@ def prepare(key, folder, source, profiles, common, corpus_root=None):
     requested = json.loads((run / 'corpus-request.settings.json').read_text())
     if requested['layout'] != layout or requested['firstPage'] != 1 or requested['lastPage'] not in (0, places[-1]['page']):
         raise ValueError(f'Expected the full {layout} corpus')
-    # The GUI's No justification branch sets Tajweed and an empty range for shr1.
+    # Match the GUI's Tajweed setting for unjustified text.
     # Use the font's own advances, offsets and ordinary word spaces at every weight.
     feature = 'tjwd=' + str(int(mode['tajweed']))
     (folder / 'features.tsv').write_text(''.join(t.encode('utf-16-be').hex()+'\t'+feature+'\t0\n' for t in original))
