@@ -26,7 +26,8 @@ class DirectWriteProbe:
                 file_hash(dll) != setup['microsoftDWriteCoreSha256']):
             raise ValueError(f'DWriteCore {version} differs from the shared setup manifest')
         compiler_package = next(p['directory'] for p in setup['packages'] if p['name'].startswith('llvm-mingw-'))
-        compiler = self.root / 'runtime' / compiler_package / 'bin/x86_64-w64-mingw32-clang++'
+        target = {'arm64': 'aarch64', 'x64': 'x86_64'}[setup.get('architecture', 'x64')]
+        compiler = self.root / 'runtime' / compiler_package / f'bin/{target}-w64-mingw32-clang++'
         source = WORKSPACE / 'tools/directwrite/shape.cpp'
         folder.mkdir()
         self.probe = (folder / 'shape.exe').resolve()
@@ -34,7 +35,9 @@ class DirectWriteProbe:
         subprocess.run([compiler, '-std=c++17', '-O2', '-static', '-Wl,--no-insert-timestamp',
                         source, '-o', self.probe, '-luuid'], check=True)
         shutil.copyfile(dll, self.probe.with_name(dll.name))
-        self.wine = self.root / 'runtime/Wine Stable.app/Contents/Resources/wine/bin/wine'
+        self.wine = self.root / 'runtime/wine/bin/wine'
+        if 'architecture' not in setup:
+            self.wine = self.root / 'runtime/Wine Stable.app/Contents/Resources/wine/bin/wine'
         self.env = dict(os.environ, WINEPREFIX=str(self.root/'wineprefix'), WINEDEBUG='-all',
                         MVK_CONFIG_LOG_LEVEL='0', WINEDLLOVERRIDES='mscoree,mshtml=')
         self.provenance = dict(version=version, dllSha256=file_hash(dll), probeSha256=file_hash(self.probe),
